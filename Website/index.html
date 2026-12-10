@@ -2149,7 +2149,7 @@
     (function () {
       document.querySelectorAll('img[data-vimeo]').forEach(function (img) {
         var id = img.dataset.vimeo;
-        fetch('https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/' + id + '&width=1280')
+        fetch('https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/' + id + '&width=1280' + '&v=' + Math.floor(Date.now() / 3600000))
           .then(function (r) { return r.json(); })
           .then(function (data) {
             var thumb = data.thumbnail_url || '';
@@ -2367,7 +2367,7 @@
     var durs = [];
     films.forEach(function (f, i) {
       var id = f.querySelector('img').dataset.vimeo;
-      fetch('https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/' + id).then(function (r) { return r.json(); }).then(function (d) {
+      fetch('https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/' + id + '&v=' + Math.floor(Date.now() / 3600000)).then(function (r) { return r.json(); }).then(function (d) {
         if (d && d.duration) { var m = Math.floor(d.duration / 60), sec = d.duration % 60; durs[i] = pad(m) + ':' + pad(sec); if (i === Math.round(pos)) document.getElementById('wkDur').textContent = durs[i]; }
       }).catch(function () {});
     });
@@ -2427,7 +2427,7 @@
       b.querySelector('.wkl-title').textContent = name;
       b.dataset.vimeo = id;
       list.appendChild(b); tiles.push(b);
-      fetch('https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/' + id + '&width=960')
+      fetch('https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/' + id + '&width=960' + '&v=' + Math.floor(Date.now() / 3600000))
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (d.thumbnail_url) b.querySelector('img').src = d.thumbnail_url.replace(/_\d+x\d+(\.\w+)?$/, '_1280$1');
